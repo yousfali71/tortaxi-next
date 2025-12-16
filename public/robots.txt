@@ -1,0 +1,22 @@
+# Tor Taxi Robots.txt
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /temp-pages/
+
+# Sitemaps
+Sitemap: https://tortaxi.se/sitemap.xml
+
+# Crawl-delay for polite bots
+Crawl-delay: 0
+
+# Special rules for major search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /

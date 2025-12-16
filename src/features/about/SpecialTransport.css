@@ -1,0 +1,91 @@
+/* SpecialTransport — 2 card layout (compact) */
+.sp__title {
+  text-align: center;
+  font-size: clamp(26px, 2.6vw, 36px); /* smaller */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  color: #111;
+}
+.sp__lead {
+  text-align: center;
+  color: #4a4a4a;
+  max-width: 680px; /* slightly narrower */
+  margin: 0 auto 24px; /* tighter spacing */
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.55;
+}
+
+.sp__cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(14px, 1.5vw, 24px); /* smaller gap */
+  justify-items: center; /* center the narrower cards */
+  align-items: stretch;
+}
+@media (max-width: 900px) {
+  .sp__cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sp__card {
+  background: #fff;
+  border-radius: 16px; /* was 20px */
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); /* lighter shadow */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  max-width: 440px; /* cap width to make cards smaller */
+  width: 100%;
+}
+.sp__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+}
+
+/* smaller media area with controlled height */
+.sp__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.sp__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* crops a bit to keep the card compact */
+  display: block;
+}
+
+.sp__subtitle {
+  font-size: 18px; /* was 20px */
+  margin: 14px 16px 8px; /* tighter */
+  font-weight: 600;
+  color: #111;
+}
+
+.sp__list {
+  list-style: none;
+  padding: 0 16px 16px; /* was 0 20px 22px */
+  margin: 0;
+  display: grid;
+  gap: 8px; /* tighter */
+}
+
+.sp__li {
+  position: relative;
+  padding-left: 22px; /* was 24px */
+  color: #333;
+  line-height: 1.42; /* slightly tighter */
+}
+.sp__li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 9px;
+  height: 9px; /* smaller dot */
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0 30%, transparent 31%)
+      padding-box,
+    #ffc107;
+  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.18); /* lighter halo */
+}

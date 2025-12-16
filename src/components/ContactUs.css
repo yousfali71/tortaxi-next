@@ -1,0 +1,42 @@
+.contact-us-section {
+  background-color: #f8f9fa;
+}
+
+.contact-form {
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 2px solid #000; /* Outer card border */
+  border-radius: 12px;
+}
+
+/* Input Styling */
+.contact-input {
+  border: 1px solid #ced4da; /* Light gray like booking form */
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.contact-input:focus {
+  border-color: #999;
+  box-shadow: 0 0 0 0.15rem rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+/* Icons inside input */
+.icon-input {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #f8b400;
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+/* Special case for textarea */
+.top-textarea {
+  top: 15px;
+  transform: none;
+}

@@ -1,0 +1,290 @@
+/* ======= Layout ======= */
+.history-wrap {
+  display: grid;
+  grid-template-columns: minmax(320px, 520px) 1fr;
+  gap: 24px;
+  padding: 24px;
+  background: #fafafa;
+}
+.history-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.history-head h1 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.history-filters {
+  display: flex;
+  gap: 8px;
+}
+.history-filters button {
+  border: 1px solid #eee;
+  background: #fff;
+  color: #222;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.history-filters button.active {
+  border-color: #ffc107;
+  background: #fff8db;
+}
+
+.trip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ======= Card ======= */
+.trip-card {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 18px;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.06);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s;
+}
+.trip-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+}
+.trip-card.is-selected {
+  border-color: #ffc107;
+  box-shadow: 0 6px 26px rgba(255, 193, 7, 0.18);
+}
+.trip-icon {
+  flex: 0 0 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trip-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trip-row.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #444;
+}
+.trip-row.meta .date strong {
+  color: #222;
+}
+.trip-row.meta .metrics {
+  display: flex;
+  gap: 8px;
+  color: #666;
+  font-weight: 600;
+}
+
+.trip-row.line {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.trip-row.line .rule {
+  height: 2px;
+  background: #e9edf0;
+  border-radius: 2px;
+}
+.trip-row.line .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid;
+}
+.trip-row.line .from {
+  border-color: #ffc107;
+}
+.trip-row.line .to {
+  border-color: #19c37d;
+}
+
+.trip-row.labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 13px;
+  color: #555;
+}
+.trip-row.labels .from,
+.trip-row.labels .to {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.trip-row.labels .to {
+  text-align: right;
+}
+
+/* ======= Map Containers ======= */
+.history-map {
+  position: relative;
+  border-radius: 16px;
+}
+.mapbox-surface {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Desktop map height (inside mapcard) */
+.history-map .mapbox-surface {
+  height: calc(100vh - 220px);
+  min-height: 420px;
+}
+
+/* Mobile collapsible map under card */
+.mobile-map {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.25s ease;
+}
+.mobile-map.open {
+  height: 260px;
+  margin-top: 8px;
+}
+.mobile-map .mapbox-surface {
+  height: 260px;
+}
+
+/* ======= Empty ======= */
+.empty {
+  padding: 24px;
+  color: #666;
+}
+
+/* ======= Premium Map Card ======= */
+.mapcard {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.08);
+}
+.mapcard-accent {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 8px;
+  background: linear-gradient(135deg, #ffc107 0%, #ffe58a 100%);
+  z-index: 2;
+}
+.mapcard-overlay {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  gap: 10px;
+  pointer-events: none; /* allow map interactions */
+}
+.mapcard-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid #f2f2f2;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+.mapcard-header .labels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  min-width: 0;
+}
+.mapcard-header .from,
+.mapcard-header .to {
+  font-size: 13px;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapcard-header .from {
+  font-weight: 700;
+}
+.mapcard-header .to {
+  color: #555;
+}
+.mapcard-header .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: #fff;
+}
+.mapcard-header .dot.from {
+  border-color: #ffc107;
+}
+.mapcard-header .dot.to {
+  border-color: #19c37d;
+}
+
+.mapcard-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill {
+  pointer-events: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #222;
+  background: #fff8db; /* soft yellow */
+  border: 1px solid #ffe08c;
+  border-radius: 999px;
+  padding: 6px 10px;
+  box-shadow: 0 3px 12px rgba(255, 193, 7, 0.18);
+}
+.pill-van {
+  background: #eef7ff;
+  border-color: #cfe6ff;
+  box-shadow: 0 3px 12px rgba(31, 102, 255, 0.16);
+}
+.pill-car {
+  background: #f3f7f5;
+  border-color: #e1efe8;
+  box-shadow: 0 3px 12px rgba(25, 195, 125, 0.14);
+}
+
+/* ======= Accessibility touches ======= */
+.trip-card:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.35);
+}
+
+/* ======= Responsive ======= */
+@media (max-width: 992px) {
+  .history-wrap {
+    grid-template-columns: 1fr;
+  }
+  .history-map {
+    display: none;
+  }
+}

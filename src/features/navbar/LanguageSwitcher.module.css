@@ -1,0 +1,213 @@
+/* Wrapper */
+.wrapper {
+  position: relative;
+}
+
+/* Trigger Button */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* White version (for dark navbar) */
+.triggerWhite {
+  color: #fff;
+}
+
+.triggerWhite:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Black version (for light backgrounds) */
+.triggerBlack {
+  color: #000;
+}
+
+.triggerBlack:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Mobile & Tablet - Smaller trigger */
+@media (max-width: 991px) {
+  .trigger {
+    padding: 6px 10px;
+    gap: 5px;
+    font-size: 0.9rem;
+  }
+}
+
+.globeIcon {
+  transition: transform 0.3s ease;
+}
+
+.trigger:hover .globeIcon {
+  transform: rotate(15deg);
+}
+
+.langCode {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+  opacity: 0.8;
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 6px;
+  min-width: 200px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08);
+  z-index: 9999;
+  animation: dropdownFadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Mobile & Tablet - Adjust menu */
+@media (max-width: 991px) {
+  .menu {
+    min-width: 180px;
+    top: calc(100% + 6px);
+  }
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Menu Items */
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #212529;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+/* Mobile & Tablet - Smaller menu items */
+@media (max-width: 991px) {
+  .menuItem {
+    padding: 10px 12px;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+.menuItem:hover {
+  background: linear-gradient(135deg, #fff9e6 0%, #fff3cc 100%);
+  padding-left: 18px;
+}
+
+/* Mobile & Tablet - Adjust hover padding */
+@media (max-width: 991px) {
+  .menuItem:hover {
+    padding-left: 16px;
+  }
+}
+
+.menuItemActive {
+  background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+  font-weight: 600;
+}
+
+.menuItemActive:hover {
+  background: linear-gradient(135deg, #ffca28 0%, #ffc107 100%);
+}
+
+.flag {
+  font-size: 1.3rem;
+  line-height: 1;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* Mobile & Tablet - Smaller flag */
+@media (max-width: 991px) {
+  .flag {
+    font-size: 1.2rem;
+    min-width: 22px;
+  }
+}
+
+.langLabel {
+  flex: 1;
+  transition: all 0.2s ease;
+}
+
+.menuItem:hover .langLabel {
+  font-weight: 600;
+}
+
+.langCodeSmall {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  font-weight: 600;
+}
+
+/* Mobile & Tablet - Smaller code */
+@media (max-width: 991px) {
+  .langCodeSmall {
+    font-size: 0.8rem;
+  }
+}
+
+.menuItemActive .langCodeSmall {
+  opacity: 0.9;
+}
+
+.checkIcon {
+  color: #000;
+  margin-left: 4px;
+  animation: checkFadeIn 0.2s ease;
+}
+
+@keyframes checkFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

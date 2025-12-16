@@ -1,0 +1,111 @@
+/* Premium Mobile Toggle Button */
+.toggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.toggleButton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 193, 7, 0.1) 0%,
+    rgba(255, 179, 0, 0.1) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.toggleButton:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 193, 7, 0.3);
+  transform: scale(1.05);
+}
+
+.toggleButton:hover::before {
+  opacity: 1;
+}
+
+.toggleButton:active {
+  transform: scale(0.95);
+}
+
+/* Hamburger Container */
+.hamburger {
+  width: 24px;
+  height: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+/* Hamburger Lines */
+.line {
+  width: 100%;
+  height: 2.5px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Open State - Transform to X */
+.open .hamburger .line:nth-child(1) {
+  transform: translateY(7.75px) rotate(45deg);
+  background: #ffc107;
+}
+
+.open .hamburger .line:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.open .hamburger .line:nth-child(3) {
+  transform: translateY(-7.75px) rotate(-45deg);
+  background: #ffc107;
+}
+
+/* Open State - Button Background */
+.open {
+  background: rgba(255, 193, 7, 0.15);
+  border-color: rgba(255, 193, 7, 0.4);
+}
+
+.open::before {
+  opacity: 1;
+}
+
+/* Pulse animation when opened */
+.open {
+  animation: pulse 0.4s ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(255, 193, 7, 0);
+  }
+}
+
+/* Hide on desktop */
+@media (min-width: 992px) {
+  .toggleButton {
+    display: none;
+  }
+}

@@ -1,0 +1,8 @@
+.app-coming-soon img {
+  transition: all 0.3s ease;
+}
+
+.app-coming-soon img:hover {
+  transform: scale(1.05);
+  opacity: 0.8;
+}

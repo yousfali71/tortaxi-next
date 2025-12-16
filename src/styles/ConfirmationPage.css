@@ -1,0 +1,367 @@
+/* Background gradient with taxi-themed colors */
+.confirmation-gradient {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Animated checkered pattern overlay */
+.confirmation-gradient::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 35px,
+    rgba(255, 193, 7, 0.03) 35px,
+    rgba(255, 193, 7, 0.03) 70px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Premium glassmorphic card */
+.confirmation-card {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.85)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 2.5rem;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 1000px;
+  border: 2px solid #ffc107;
+  box-shadow: 0 8px 32px rgba(255, 193, 7, 0.2), 0 20px 60px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: #000;
+  overflow: hidden;
+  animation: cardEntrance 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Top accent bar */
+.confirmation-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ffc107, #ffeb3b, #ffc107);
+  z-index: 1;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header with taxi emoji */
+.confirmation-header {
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 2px solid rgba(255, 193, 7, 0.2);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.confirmation-header h5 {
+  font-size: 1.75rem;
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 10px rgba(255, 193, 7, 0.3);
+  position: relative;
+}
+
+.confirmation-header h5::before {
+  content: "🚖 ";
+  position: relative;
+  animation: taxiBounce 2s ease-in-out infinite;
+}
+
+@keyframes taxiBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Grid layout with better spacing */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* Premium glassmorphic info boxes */
+.info-box {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.6)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.info-box::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #ffc107, #ff9800);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.info-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(255, 193, 7, 0.25),
+    0 12px 40px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 1);
+  border-color: #ffc107;
+}
+
+.info-box:hover::before {
+  opacity: 1;
+}
+
+/* Label styling with icons */
+.info-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666;
+}
+
+/* Value styling with premium look */
+.info-value {
+  font-size: 1.15rem;
+  color: #1a1a1a;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Premium cost box with pulsing animation */
+.cost-box {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 235, 59, 0.15),
+    rgba(255, 193, 7, 0.1)
+  );
+  border: 2px solid #ffc107;
+  grid-column: span 1;
+  animation: costPulse 3s ease-in-out infinite;
+}
+
+@keyframes costPulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 193, 7, 0.2);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15), 0 0 30px rgba(255, 193, 7, 0.4);
+  }
+}
+
+.cost-box .info-label::before {
+  content: "💰 ";
+  font-size: 1.2rem;
+}
+
+.cost-box .info-value {
+  background: linear-gradient(135deg, #2e7d32, #4caf50);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.cost-box small {
+  font-size: 0.8rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* Map section with premium frame */
+.map-wrapper {
+  margin-top: 2.5rem;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid #ffc107;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 0 0 30px rgba(255, 193, 7, 0.3);
+  position: relative;
+}
+
+.map-wrapper::before {
+  content: "🗺️ Route Preview";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255, 193, 7, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Premium buttons */
+.confirmation-card button {
+  min-width: 140px;
+  padding: 0.75rem 2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.confirmation-card button.btn-dark {
+  background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.confirmation-card button.btn-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #3d3d3d, #2a2a2a);
+}
+
+.confirmation-card button.btn-warning {
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+  color: #1a1a1a;
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.confirmation-card button.btn-warning::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transform: rotate(45deg);
+  transition: all 0.5s ease;
+}
+
+.confirmation-card button.btn-warning:hover::before {
+  left: 100%;
+}
+
+.confirmation-card button.btn-warning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255, 193, 7, 0.6);
+}
+
+.confirmation-card button:active {
+  transform: translateY(0);
+}
+
+/* Add icons to info boxes */
+.info-box:nth-child(1) .info-label::before {
+  content: "📍 ";
+}
+.info-box:nth-child(2) .info-label::before {
+  content: "🎯 ";
+}
+.info-box:nth-child(3) .info-label::before {
+  content: "👥 ";
+}
+.info-box:nth-child(4) .info-label::before {
+  content: "📏 ";
+}
+.info-box:nth-child(5) .info-label::before {
+  content: "⏱️ ";
+}
+
+@media (max-width: 768px) {
+  .confirmation-card {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .confirmation-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .confirmation-header h5 {
+    font-size: 1.5rem;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .cost-box .info-value {
+    font-size: 1.75rem;
+  }
+
+  .confirmation-card button {
+    min-width: 120px;
+    padding: 0.65rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .map-wrapper::before {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+  }
+}

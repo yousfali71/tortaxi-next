@@ -1,0 +1,46 @@
+.footer {
+  background-color: #111;
+}
+
+.strip-bar {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    to right,
+    #f8b400 0,
+    #f8b400 5%,
+    #000 5%,
+    #000 10%
+  );
+}
+
+/* Social icon styling */
+.social-icon {
+  display: inline-block;
+  color: #fff;
+  background-color: #f8b400;
+  border-radius: 50%;
+  padding: 6px 10px;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.social-icon:hover {
+  background-color: #fff;
+  color: #f8b400;
+}
+
+/* Locked (not ready) socials */
+.social-icon.locked {
+  opacity: 0.4;
+  pointer-events: none; /* not clickable */
+}
+
+/* Footer links */
+.footer a {
+  color: #ffffffb3;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: #f8b400;
+}

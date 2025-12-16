@@ -1,65 +1,187 @@
-import Image from "next/image";
+"use client";
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import OffersPreview from "@/components/offersPreview";
+import BookingForm from "@/components/BookingForm";
+import OurServices from "@/components/OurServices";
+import AppComingSoon from "@/components/AppComingSoon";
+import AboutUs from "@/components/AboutUs";
+import ContactUs from "@/components/ContactUs";
+import Footer from "@/components/Footer";
+import Script from "next/script";
 
 export default function Home() {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://tortaxi.se/#business",
+    name: "Tor Taxi Göteborg",
+    image: "https://tortaxi.se/assets/logo.png",
+    url: "https://tortaxi.se",
+    telephone: "+46702229837",
+    priceRange: "$$",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "",
+      addressLocality: "Göteborg",
+      addressRegion: "Västra Götaland",
+      postalCode: "",
+      addressCountry: "SE",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 57.7089,
+      longitude: 11.9746,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    ],
+    sameAs: [
+      "https://www.facebook.com/tortaxi",
+      "https://www.instagram.com/tortaxi",
+    ],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.8",
+      reviewCount: "127",
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Göteborg",
+    },
+    serviceType: [
+      "Airport Transfer",
+      "City Taxi",
+      "Fixed Price Taxi",
+      "Online Booking",
+    ],
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Taxi Service",
+    provider: {
+      "@type": "LocalBusiness",
+      name: "Tor Taxi Göteborg",
+      url: "https://tortaxi.se",
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Göteborg",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Taxi Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Landvetter Airport Transfer",
+            description: "Fixed price taxi to/from Landvetter Airport",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "City Taxi Service",
+            description: "Reliable taxi service across Göteborg",
+          },
+        },
+      ],
+    },
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How do I book a taxi with Tor Taxi?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "You can book a taxi through our website at tortaxi.se. Simply enter your pickup location, destination, date and time, and number of passengers. You'll receive instant confirmation.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What areas does Tor Taxi serve?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "We serve all areas of Göteborg including the city center, suburbs, and Landvetter Airport. Our coverage extends throughout the Göteborg region.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Are your taxi prices fixed?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes, we offer fixed-price rides for all our routes. The price you see when booking is the final price - no hidden fees or surprises.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "When do I pay for my taxi ride?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "You pay the driver directly after your trip. We accept cash and card payments. No online payment is required when booking.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How much does a taxi to Landvetter Airport cost?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Taxi fares to Landvetter Airport vary based on your pickup location and car size. Visit our Offers page for exact fixed prices from your area.",
+        },
+      },
+    ],
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Script
+        id="structured-data-business"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <Script
+        id="structured-data-service"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <Script
+        id="structured-data-faq"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <Navbar />
+      <main id="main">
+        <HeroSection />
+        <OffersPreview />
+        <BookingForm />
+        <OurServices />
+        <AppComingSoon />
+        <AboutUs />
+        <ContactUs />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }

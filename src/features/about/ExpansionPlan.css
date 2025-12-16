@@ -1,0 +1,121 @@
+.xp {
+  --tt-yellow: #ffc107;
+  --gold-600: #e5b200;
+  --ink: #111;
+  --muted: #4a4a4a;
+  --radius-2xl: 24px;
+  --shadow-deep: 0 24px 80px rgba(0, 0, 0, 0.16), 0 6px 24px rgba(0, 0, 0, 0.1);
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.xp__title {
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 4px 0 12px;
+  color: var(--ink);
+}
+.xp__lead {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.55;
+}
+
+.xp__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.xp__li {
+  position: relative;
+  padding-left: 28px;
+  color: var(--ink);
+}
+.xp__li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #fff 0 30%, transparent 31%)
+      padding-box,
+    var(--tt-yellow);
+  box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.18);
+}
+
+/* Map frame */
+.xp__map {
+  justify-self: end;
+}
+@media (max-width: 1100px) {
+  .xp__map {
+    justify-self: center;
+  }
+}
+
+.xp__map-frame {
+  position: relative;
+  background: linear-gradient(180deg, #fefefe, #f5f5f5);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-deep);
+  padding: clamp(10px, 1.2vw, 16px);
+  overflow: hidden;
+}
+.xp__img {
+  display: block;
+  width: min(300px, 32vw); /* ⬅️ smaller map */
+  height: auto;
+  border-radius: calc(var(--radius-2xl) - 8px);
+}
+@media (max-width: 1100px) {
+  .xp__img {
+    width: min(300px, 82vw);
+  }
+}
+
+/* Pins */
+.xp__pin {
+  --size: 14px;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #fff 0 30%, transparent 31%)
+      padding-box,
+    var(--tt-yellow);
+  box-shadow: 0 0 0 6px rgba(255, 193, 7, 0.18), 0 6px 16px rgba(0, 0, 0, 0.15);
+  border: none;
+  cursor: default;
+}
+/* Adjust these positions to fit your specific map image */
+.xp__pin--gbg {
+  left: 23%;
+  top: 72%;
+}
+.xp__pin--boras {
+  left: 29%;
+  top: 68%;
+}
+.xp__pin--uppsala {
+  left: 53%;
+  top: 34%;
+}
+.xp__pin--malmo {
+  left: 33%;
+  top: 88%;
+}
+
+/* a11y helper */
+.sr-only {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}

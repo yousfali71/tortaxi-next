@@ -1,0 +1,18 @@
+.our-services {
+  background-color: #f9f9f9;
+}
+
+.service-card img {
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.learn-more {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.learn-more:hover {
+  color: #ffc107;
+}
